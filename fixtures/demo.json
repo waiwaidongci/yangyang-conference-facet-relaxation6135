@@ -1,0 +1,648 @@
+[
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "initial-source",
+      "base_generation": 0,
+      "rows": [
+        {
+          "id": "room-elm",
+          "status": "open",
+          "building": "elm",
+          "district": "north",
+          "day": 168,
+          "capacity": 85,
+          "windows": [
+            [
+              480,
+              570
+            ],
+            [
+              570,
+              680
+            ]
+          ],
+          "traits": [
+            "display",
+            "daylight"
+          ],
+          "rental": 880,
+          "walk": 9
+        },
+        {
+          "id": "room-lotus",
+          "status": "open",
+          "building": "lotus",
+          "district": "north",
+          "day": 168,
+          "capacity": 90,
+          "windows": [
+            [
+              495,
+              670
+            ]
+          ],
+          "traits": [
+            "display",
+            "daylight",
+            "recording"
+          ],
+          "rental": 1050,
+          "walk": 8
+        },
+        {
+          "id": "room-pine",
+          "status": "open",
+          "building": "pine",
+          "district": "north",
+          "day": 168,
+          "capacity": 100,
+          "windows": [
+            [
+              460,
+              800
+            ]
+          ],
+          "traits": [
+            "display",
+            "daylight"
+          ],
+          "rental": 1100,
+          "walk": 9
+        },
+        {
+          "id": "room-willow",
+          "status": "open",
+          "building": "willow",
+          "district": "north",
+          "day": 168,
+          "capacity": 55,
+          "windows": [
+            [
+              480,
+              680
+            ]
+          ],
+          "traits": [
+            "display",
+            "daylight",
+            "recording"
+          ],
+          "rental": 700,
+          "walk": 2
+        },
+        {
+          "id": "room-broken",
+          "status": "open",
+          "building": "loft",
+          "district": "north",
+          "day": 168,
+          "capacity": 128,
+          "windows": [
+            [
+              560,
+              500
+            ]
+          ],
+          "traits": [
+            "display"
+          ],
+          "rental": 750,
+          "walk": 3
+        }
+      ]
+    },
+    "expect": {
+      "base_generation": 0
+    }
+  },
+  {
+    "action": "inspect-draft",
+    "data": {
+      "draft": "initial-source"
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "initial-source",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "item_count": 4
+    }
+  },
+  {
+    "action": "recover-venue-search",
+    "data": {
+      "query": {
+        "district": "north",
+        "day": 168,
+        "time": [
+          510,
+          650
+        ],
+        "seats": 80,
+        "required": [
+          "display"
+        ],
+        "max_rental": 1200,
+        "max_walk": 15,
+        "target_rental": 900,
+        "target_walk": 10,
+        "weights": {
+          "rental": 6,
+          "walk": 4,
+          "recording": 2,
+          "daylight": 1
+        }
+      },
+      "save_receipt": true
+    },
+    "expect": {
+      "generation": 1,
+      "gate_epoch": 0,
+      "decision": {
+        "status": "confirm-relaxation",
+        "used": [
+          "room-elm",
+          "room-lotus"
+        ],
+        "choices": [
+          {
+            "relax": [
+              "recording"
+            ],
+            "penalty": 2,
+            "available_buildings": 1,
+            "total": 1,
+            "offers": [
+              {
+                "id": "room-elm",
+                "rental": 880,
+                "walk": 9,
+                "extra": {},
+                "on_confirmation": {
+                  "target_rental": 900,
+                  "target_walk": 10,
+                  "weights": {
+                    "rental": 6,
+                    "walk": 4,
+                    "daylight": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "relax": [
+              "rental"
+            ],
+            "penalty": 6,
+            "available_buildings": 1,
+            "total": 1,
+            "offers": [
+              {
+                "id": "room-lotus",
+                "rental": 1050,
+                "walk": 8,
+                "extra": {
+                  "rental": 150
+                },
+                "on_confirmation": {
+                  "target_rental": 1050,
+                  "target_walk": 10,
+                  "weights": {
+                    "rental": 6,
+                    "walk": 4,
+                    "recording": 2,
+                    "daylight": 1
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "recommended_change": [
+          "recording"
+        ],
+        "remaining_plans": 0
+      }
+    }
+  },
+  {
+    "action": "exclude",
+    "data": {
+      "id": "room-elm",
+      "expected_epoch": 0,
+      "reason": "源记录核对期间暂停使用"
+    },
+    "expect": {
+      "epoch": 1,
+      "excluded": true
+    }
+  },
+  {
+    "action": "recover-venue-search",
+    "data": {
+      "query": {
+        "district": "north",
+        "day": 168,
+        "time": [
+          510,
+          650
+        ],
+        "seats": 80,
+        "required": [
+          "display"
+        ],
+        "max_rental": 1200,
+        "max_walk": 15,
+        "target_rental": 900,
+        "target_walk": 10,
+        "weights": {
+          "rental": 6,
+          "walk": 4,
+          "recording": 2,
+          "daylight": 1
+        }
+      }
+    },
+    "expect": {
+      "generation": 1,
+      "gate_epoch": 1,
+      "decision": {
+        "status": "confirm-relaxation",
+        "used": [
+          "room-lotus"
+        ],
+        "choices": [
+          {
+            "relax": [
+              "rental"
+            ],
+            "penalty": 6,
+            "available_buildings": 1,
+            "total": 1,
+            "offers": [
+              {
+                "id": "room-lotus",
+                "rental": 1050,
+                "walk": 8,
+                "extra": {
+                  "rental": 150
+                },
+                "on_confirmation": {
+                  "target_rental": 1050,
+                  "target_walk": 10,
+                  "weights": {
+                    "rental": 6,
+                    "walk": 4,
+                    "recording": 2,
+                    "daylight": 1
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "recommended_change": [
+          "rental"
+        ],
+        "remaining_plans": 0
+      }
+    }
+  },
+  {
+    "action": "recover-venue-search",
+    "data": {
+      "query": {
+        "district": "north",
+        "day": 168,
+        "time": [
+          510,
+          650
+        ],
+        "seats": 80,
+        "required": [
+          "display"
+        ],
+        "max_rental": 1200,
+        "max_walk": 15,
+        "target_rental": 900,
+        "target_walk": 10,
+        "weights": {
+          "rental": 6,
+          "walk": 4,
+          "recording": 2,
+          "daylight": 1
+        }
+      },
+      "expected_epoch": 0
+    },
+    "error": 409
+  },
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "withdraw-item",
+      "base_generation": 1,
+      "rows": [
+        {
+          "id": "room-elm",
+          "op": "withdraw"
+        }
+      ]
+    },
+    "expect": {
+      "base_generation": 1
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "withdraw-item",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2,
+      "item_count": 3
+    }
+  },
+  {
+    "action": "rollback",
+    "data": {
+      "expected_generation": 2,
+      "target_generation": 1
+    },
+    "expect": {
+      "generation": 3,
+      "source_generation": 1
+    }
+  },
+  {
+    "action": "recover-venue-search",
+    "data": {
+      "query": {
+        "district": "north",
+        "day": 168,
+        "time": [
+          510,
+          650
+        ],
+        "seats": 80,
+        "required": [
+          "display"
+        ],
+        "max_rental": 1200,
+        "max_walk": 15,
+        "target_rental": 900,
+        "target_walk": 10,
+        "weights": {
+          "rental": 6,
+          "walk": 4,
+          "recording": 2,
+          "daylight": 1
+        }
+      }
+    },
+    "expect": {
+      "generation": 3,
+      "gate_epoch": 1,
+      "decision": {
+        "status": "confirm-relaxation",
+        "used": [
+          "room-lotus"
+        ],
+        "choices": [
+          {
+            "relax": [
+              "rental"
+            ],
+            "penalty": 6,
+            "available_buildings": 1,
+            "total": 1,
+            "offers": [
+              {
+                "id": "room-lotus",
+                "rental": 1050,
+                "walk": 8,
+                "extra": {
+                  "rental": 150
+                },
+                "on_confirmation": {
+                  "target_rental": 1050,
+                  "target_walk": 10,
+                  "weights": {
+                    "rental": 6,
+                    "walk": 4,
+                    "recording": 2,
+                    "daylight": 1
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "recommended_change": [
+          "rental"
+        ],
+        "remaining_plans": 0
+      }
+    }
+  },
+  {
+    "action": "restore",
+    "data": {
+      "id": "room-elm",
+      "expected_epoch": 1,
+      "reason": "数据所有方复核确认可用"
+    },
+    "expect": {
+      "epoch": 2,
+      "excluded": false
+    }
+  },
+  {
+    "action": "recover-venue-search",
+    "data": {
+      "query": {
+        "district": "north",
+        "day": 168,
+        "time": [
+          510,
+          650
+        ],
+        "seats": 80,
+        "required": [
+          "display"
+        ],
+        "max_rental": 1200,
+        "max_walk": 15,
+        "target_rental": 900,
+        "target_walk": 10,
+        "weights": {
+          "rental": 6,
+          "walk": 4,
+          "recording": 2,
+          "daylight": 1
+        }
+      }
+    },
+    "expect": {
+      "generation": 3,
+      "gate_epoch": 2,
+      "decision": {
+        "status": "confirm-relaxation",
+        "used": [
+          "room-elm",
+          "room-lotus"
+        ],
+        "choices": [
+          {
+            "relax": [
+              "recording"
+            ],
+            "penalty": 2,
+            "available_buildings": 1,
+            "total": 1,
+            "offers": [
+              {
+                "id": "room-elm",
+                "rental": 880,
+                "walk": 9,
+                "extra": {},
+                "on_confirmation": {
+                  "target_rental": 900,
+                  "target_walk": 10,
+                  "weights": {
+                    "rental": 6,
+                    "walk": 4,
+                    "daylight": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "relax": [
+              "rental"
+            ],
+            "penalty": 6,
+            "available_buildings": 1,
+            "total": 1,
+            "offers": [
+              {
+                "id": "room-lotus",
+                "rental": 1050,
+                "walk": 8,
+                "extra": {
+                  "rental": 150
+                },
+                "on_confirmation": {
+                  "target_rental": 1050,
+                  "target_walk": 10,
+                  "weights": {
+                    "rental": 6,
+                    "walk": 4,
+                    "recording": 2,
+                    "daylight": 1
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "recommended_change": [
+          "recording"
+        ],
+        "remaining_plans": 0
+      }
+    }
+  },
+  {
+    "action": "coverage",
+    "data": {
+      "generation": 3,
+      "window": 20
+    },
+    "expect": {
+      "current_generation": 3,
+      "current_gate_epoch": 2
+    }
+  },
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "pending-amendment",
+      "base_generation": 3,
+      "rows": [
+        {
+          "id": "room-elm",
+          "op": "withdraw"
+        }
+      ]
+    },
+    "expect": {
+      "base_generation": 3
+    }
+  },
+  {
+    "action": "trial-release",
+    "data": {
+      "draft": "pending-amendment",
+      "expected_generation": 3,
+      "review": "impact-review",
+      "expected_epoch": 2,
+      "queries": [
+        {
+          "district": "north",
+          "day": 168,
+          "time": [
+            510,
+            650
+          ],
+          "seats": 80,
+          "required": [
+            "display"
+          ],
+          "max_rental": 1200,
+          "max_walk": 15,
+          "target_rental": 900,
+          "target_walk": 10,
+          "weights": {
+            "rental": 6,
+            "walk": 4,
+            "recording": 2,
+            "daylight": 1
+          }
+        }
+      ]
+    },
+    "expect": {
+      "impacts": 1,
+      "permitted": false,
+      "losses": 0
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "pending-amendment",
+      "expected_generation": 3,
+      "review": "impact-review"
+    },
+    "error": 409
+  },
+  {
+    "action": "review-impact",
+    "data": {
+      "review": "impact-review"
+    },
+    "expect": {
+      "committed": null,
+      "permitted": false
+    }
+  }
+]

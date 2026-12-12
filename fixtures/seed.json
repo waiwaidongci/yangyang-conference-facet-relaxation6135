@@ -1,0 +1,110 @@
+{
+  "seed": "starter-data",
+  "rows": [
+    {
+      "id": "room-elm",
+      "status": "open",
+      "building": "elm",
+      "district": "north",
+      "day": 168,
+      "capacity": 85,
+      "windows": [
+        [
+          480,
+          570
+        ],
+        [
+          570,
+          680
+        ]
+      ],
+      "traits": [
+        "display",
+        "daylight"
+      ],
+      "rental": 880,
+      "walk": 9
+    },
+    {
+      "id": "room-lotus",
+      "status": "open",
+      "building": "lotus",
+      "district": "north",
+      "day": 168,
+      "capacity": 90,
+      "windows": [
+        [
+          495,
+          670
+        ]
+      ],
+      "traits": [
+        "display",
+        "daylight",
+        "recording"
+      ],
+      "rental": 1050,
+      "walk": 8
+    },
+    {
+      "id": "room-pine",
+      "status": "open",
+      "building": "pine",
+      "district": "north",
+      "day": 168,
+      "capacity": 100,
+      "windows": [
+        [
+          460,
+          800
+        ]
+      ],
+      "traits": [
+        "display",
+        "daylight"
+      ],
+      "rental": 1100,
+      "walk": 9
+    },
+    {
+      "id": "room-willow",
+      "status": "open",
+      "building": "willow",
+      "district": "north",
+      "day": 168,
+      "capacity": 55,
+      "windows": [
+        [
+          480,
+          680
+        ]
+      ],
+      "traits": [
+        "display",
+        "daylight",
+        "recording"
+      ],
+      "rental": 700,
+      "walk": 2
+    },
+    {
+      "id": "room-broken",
+      "status": "open",
+      "building": "loft",
+      "district": "north",
+      "day": 168,
+      "capacity": 128,
+      "windows": [
+        [
+          560,
+          500
+        ]
+      ],
+      "traits": [
+        "display"
+      ],
+      "rental": 750,
+      "walk": 3
+    }
+  ]
+}
